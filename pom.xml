@@ -1,0 +1,79 @@
+
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+                             http://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>ufjf</groupId>
+    <artifactId>calculadora</artifactId>
+    <version>1.0-SNAPSHOT</version>
+
+    <properties>
+        <maven.compiler.source>1.8</maven.compiler.source>
+        <maven.compiler.target>1.8</maven.compiler.target>
+    </properties>
+
+    <dependencies>
+        <!-- JUnit 4 (EvoSuite usa JUnit 4 por padrão) -->
+        <dependency>
+            <groupId>junit</groupId>
+            <artifactId>junit</artifactId>
+            <version>4.13.2</version>
+            <scope>test</scope>
+        </dependency>
+        <!-- EvoSuite Runtime (OBRIGATÓRIO para compilar os testes gerados) -->
+		<dependency>
+    		<groupId>org.evosuite</groupId>
+    		<artifactId>evosuite-runtime</artifactId>
+    		<version>1.0.6</version>
+    		<scope>test</scope>
+		</dependency>
+
+    </dependencies>
+
+    <build>
+        <plugins>
+              <!-- Plugin do PIT (Mutation Testing) -->
+        <plugin>
+            <groupId>org.pitest</groupId>
+            <artifactId>pitest-maven</artifactId>
+            <version>1.15.3</version>
+
+            <configuration>
+                <!-- Pacote das classes a serem mutadas -->
+                <targetClasses>
+                    <param>ufjf.calculadora.*</param>
+                </targetClasses>
+
+                <!-- Pacote dos testes -->
+                <targetTests>
+                    <param>ufjf.calculadora.*</param>
+                </targetTests>
+
+                <!-- Framework de teste -->
+                <testPlugin>junit4</testPlugin>
+
+                <!-- Evita mutações inúteis -->
+                <mutators>
+                    <mutator>STRONGER</mutator>
+                </mutators>
+
+                <!-- Gera relatório em HTML -->
+                <outputFormats>
+                    <param>HTML</param>
+                </outputFormats>
+            </configuration>
+        </plugin>
+        
+          <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-surefire-plugin</artifactId>
+            <version>2.22.2</version>
+        </plugin>
+            
+        </plugins>
+    </build>
+
+</project>
